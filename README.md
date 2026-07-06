@@ -1,44 +1,36 @@
 # Support Macro Lint
 
+> A small command-line review pass for support operations.
+
 ![Support Macro Lint cover](assets/readme-cover.svg)
 
-> Lint customer support macros for unsafe promises and missing escalation language
+Lint customer support macros for unsafe promises and missing escalation language. This repo keeps the work close to the terminal: clear input, predictable output, and no service to babysit.
 
-![stack](https://img.shields.io/badge/stack-Python-b45309?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-be185d?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-4b5563?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-2563eb?style=flat-square)
+## Signals in plain English
 
-## At a glance
+- `password-request` (high): macro asks for a password. Fix: Remove credential requests and link secure reset flow..
+- `guaranteed-refund` (medium): macro makes a strong refund promise. Fix: Use policy-aware language and eligibility checks..
+- `missing-escalation` (low): escalation path is missing. Fix: Add escalation guidance for edge cases..
 
-| Area | Detail |
-| --- | --- |
-| Focus | support operations |
-| Command | `support-macro-lint` |
-| Formats | text, JSON, JSONL, CSV |
-| Output | Markdown table or JSON |
+## Input and report
 
-## What it checks
+The reader accepts text, JSON, JSONL, or CSV. The default report is readable in a terminal or pull request; `--json` keeps the same findings available to automation.
 
-| Rule | Severity | What it catches |
-| --- | --- | --- |
-| `password-request` | high | macro asks for a password |
-| `guaranteed-refund` | medium | macro makes a strong refund promise |
-| `missing-escalation` | low | escalation path is missing |
-
-## Try it locally
+## Demo
 
 ```bash
+git clone https://github.com/mertefekurt/support-macro-lint.git
+cd support-macro-lint
+python -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
 support-macro-lint examples/sample.txt
-support-macro-lint examples/sample.txt --json --fail-on medium
+support-macro-lint examples/sample.txt --json
 ```
 
-## Notes from the code
-
-`rules.py` keeps the project policy explicit, while `core.py` handles parsing and report rendering. The CLI stays thin on purpose so the checks are easy to test.
-
-## Verify
+## Sanity checks
 
 ```bash
-python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m support_macro_lint --help
