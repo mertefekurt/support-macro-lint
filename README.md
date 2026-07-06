@@ -1,34 +1,29 @@
 # Support Macro Lint
 
-> A small command-line review pass for support operations.
+This repository turns a tiny plain text into reviewable signals for support operations.
 
 ![Support Macro Lint cover](assets/readme-cover.svg)
 
-Lint customer support macros for unsafe promises and missing escalation language. This repo keeps the work close to the terminal: clear input, predictable output, and no service to babysit.
+## Review notes
 
-## Signals in plain English
+- `password-request` - macro asks for a password (high); Remove credential requests and link secure reset flow..
+- `guaranteed-refund` - macro makes a strong refund promise (medium); Use policy-aware language and eligibility checks..
+- `missing-escalation` - escalation path is missing (low); Add escalation guidance for edge cases..
 
-- `password-request` (high): macro asks for a password. Fix: Remove credential requests and link secure reset flow..
-- `guaranteed-refund` (medium): macro makes a strong refund promise. Fix: Use policy-aware language and eligibility checks..
-- `missing-escalation` (low): escalation path is missing. Fix: Add escalation guidance for edge cases..
+## Inspection line
 
-## Input and report
+![Workflow diagram](assets/readme-diagram.svg)
 
-The reader accepts text, JSON, JSONL, or CSV. The default report is readable in a terminal or pull request; `--json` keeps the same findings available to automation.
-
-## Demo
+## Run the sample
 
 ```bash
 git clone https://github.com/mertefekurt/support-macro-lint.git
 cd support-macro-lint
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
 support-macro-lint examples/sample.txt
-support-macro-lint examples/sample.txt --json
 ```
 
-## Sanity checks
+## Check before changing
 
 ```bash
 ruff check .
