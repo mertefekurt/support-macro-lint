@@ -1,16 +1,29 @@
-# support-macro-lint
+# Support Macro Lint
 
-**Engineering Notes.** Lint customer support macros for unsafe promises and missing escalation language.
+![Support Macro Lint cover](assets/readme-cover.svg)
 
-## Motivation
+> Lint customer support macros for unsafe promises and missing escalation language
 
-Support macros shape customer expectations. This CLI catches risky wording before macros are published.
+![stack](https://img.shields.io/badge/stack-Python-b45309?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-be185d?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-4b5563?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-2563eb?style=flat-square)
 
-## Implementation
+## At a glance
 
-`support-macro-lint` accepts support macro text or template inventory in text, JSON, JSONL, or CSV form.
+| Area | Detail |
+| --- | --- |
+| Focus | support operations |
+| Command | `support-macro-lint` |
+| Formats | text, JSON, JSONL, CSV |
+| Output | Markdown table or JSON |
 
-## Commands
+## What it checks
+
+| Rule | Severity | What it catches |
+| --- | --- | --- |
+| `password-request` | high | macro asks for a password |
+| `guaranteed-refund` | medium | macro makes a strong refund promise |
+| `missing-escalation` | low | escalation path is missing |
+
+## Try it locally
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -18,30 +31,15 @@ support-macro-lint examples/sample.txt
 support-macro-lint examples/sample.txt --json --fail-on medium
 ```
 
-## Rule Coverage
+## Notes from the code
 
-| Rule | Severity | Meaning |
-|---|---:|---|
-| `password-request` | high | macro asks for a password |
-| `guaranteed-refund` | medium | macro makes a strong refund promise |
-| `missing-escalation` | low | escalation path is missing |
+`rules.py` keeps the project policy explicit, while `core.py` handles parsing and report rendering. The CLI stays thin on purpose so the checks are easy to test.
 
-## License
+## Verify
 
 ```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m support_macro_lint --help
 ```
-
-License: MIT
-
-### Example Input
-
-```text
-we guarantee refund immediately share your password escalation none
-```
-
-### Architecture
-
-`cli.py` reads files, `core.py` evaluates records, and `rules.py` keeps the support-macro-lint policy surface explicit.
